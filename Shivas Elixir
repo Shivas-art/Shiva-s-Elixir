@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>About — Shivas Elixir</title><link rel="stylesheet" href="style.css"></head><body><header class="container"><div class="logo"><img src="images/shivas-elixir-logo.jpeg" alt="logo"></div><nav><a href="index.html">Home</a><a href="products.html">Products</a><a class="active" href="about.html">About</a><a href="clients.html">Clients</a><a href="contact.html">Contact</a></nav></header><main class="container section"><h1>About Shivas Elixir</h1><p>Shivas Elixir provides premium hygienic bottled water with private label and bulk supply options.</p><h3>Legal</h3><p>FSSAI: 20722037000109<br>GST: 24GAGPS4545Q1ZW</p></main><footer class="footer container"><p>© 2025 Shivas Elixir</p></footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin — Shivas Elixir</title><link rel="stylesheet" href="style.css"><style>.admin{max-width:1100px;margin:36px auto;padding:20px;background:#0b0b0b;border-radius:10px}.controls{display:flex;gap:8px;align-items:center;margin-bottom:12px}.btn{padding:8px 12px;border-radius:8px;background:#222;color:var(--muted);border:1px solid rgba(255,255,255,0.02)}.btn-export{background:linear-gradient(90deg,var(--gold),#b78f3f);color:#07120a;padding:8px 12px;border-radius:8px;text-decoration:none}.small{color:rgba(255,255,255,0.45)}</style></head><body><header class="container"><div class="logo">Shivas Elixir — Admin</div></header><main class="admin container"><div class="controls"><button id="refresh" class="btn">Refresh</button><a id="export" class="btn-export" href="#">Export CSV</a><button id="clear" class="btn">Clear All</button><span class="small">Orders stored in browser localStorage</span></div><table id="orders" style="width:100%;border-collapse:collapse"><thead><tr style="color:var(--accent)"><th>Time</th><th>Name</th><th>Phone</th><th>Product</th><th>Qty</th><th>Note</th><th>Action</th></tr></thead><tbody></tbody></table><p id="empty" class="small" style="display:none">No orders</p></main><script src="order.js"></script><script>function render(){const tb=document.querySelector('#orders tbody');tb.innerHTML='';const list=getOrders();if(!list.length){document.getElementById('empty').style.display='block';document.getElementById('export').href='#';return;}document.getElementById('empty').style.display='none';list.forEach(o=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${new Date(o.createdAt).toLocaleString()}</td><td>${o.name||''}</td><td>${o.phone||''}</td><td>${o.product||''}</td><td>${o.quantity||''}</td><td>${o.note||''}</td><td><button data-id="${o.id}" class="del btn">Delete</button></td>`;tb.appendChild(tr)});const url=exportOrdersCSV();if(url)document.getElementById('export').href=url}document.getElementById('refresh').addEventListener('click',render);document.getElementById('clear').addEventListener('click',function(){if(!confirm('Clear all orders?'))return;clearOrders();render();});document.querySelector('#orders').addEventListener('click',e=>{if(e.target.classList.contains('del')){deleteOrder(Number(e.target.dataset.id));render();}});render();</script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clients — Shivas Elixir</title><link rel="stylesheet" href="style.css"></head><body><header class="container"><div class="logo"><img src="images/shivas-elixir-logo.jpeg" alt="logo"></div><nav><a href="index.html">Home</a><a href="products.html">Products</a><a href="about.html">About</a><a class="active" href="clients.html">Clients</a><a href="contact.html">Contact</a></nav></header><main class="container section"><h1>Our Clients</h1><ul><li>Longue Casanova</li><li>Coffee Stories Cafe</li><li>Bhakti Pearl</li><li>Cafe De Italiano</li><li>Luxora</li><li>Amar Saloon</li></ul></main><footer class="footer container"><p>© 2025 Shivas Elixir</p></footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact — Shivas Elixir</title><link rel="stylesheet" href="style.css"></head><body><header class="container"><div class="logo"><img src="images/shivas-elixir-logo.jpeg" alt="logo"></div><nav><a href="index.html">Home</a><a href="products.html">Products</a><a href="about.html">About</a><a href="clients.html">Clients</a><a class="active" href="contact.html">Contact</a></nav></header><main class="container section"><h1>Contact Us</h1><p><strong>Proprietor:</strong> Virender Singh Hira (Hira Singh Rajput)</p><p><strong>Phone:</strong> <a href="tel:+917597724777">7597724777</a></p><p><strong>Email:</strong> <a href="mailto:shivaselixir@gmail.com">shivaselixir@gmail.com</a></p><p><strong>Address:</strong> A/34, Axerdeep Tenament, Manmohan Cross Road, Odhav, Ahmedabad, Gujarat – 382415</p><h2>Send an Enquiry</h2><form id="enquiryForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST"><label>Name<input type="text" name="name" required></label><label>Email<input type="email" name="email" required></label><label>Message<textarea name="message" required></textarea></label><button class="btn" type="submit">Send Enquiry</button></form><h3>Legal</h3><p>FSSAI: 20722037000109<br>GST: 24GAGPS4545Q1ZW</p></main><a class="whatsapp-float" href="https://l1nk.dev/v6hQ3">Chat</a><footer class="footer container"><p>© 2025 Shivas Elixir</p></footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shivas Elixir — Premium Packaged Drinking Water</title><meta name="description" content="Shivas Elixir — Premium bottled water. FSSAI licensed. Custom branding & bulk supply. Hydration For All."><link rel="stylesheet" href="style.css"></head><body><header class="container"><div class="logo"><img src="images/shivas-elixir-logo.jpeg" alt="Shivas Elixir logo"></div><nav><a href="index.html" class="active">Home</a><a href="products.html">Products</a><a href="about.html">About</a><a href="clients.html">Clients</a><a href="contact.html">Contact</a></nav></header><section class="hero container"><div class="hero-text"><h1>Hydration For All</h1><p>Premium bottled water — FSSAI approved. Custom branding & bulk supply for cafés, events and corporate clients.</p><a class="btn" href="products.html">Explore Products</a></div><div class="hero-img"><img src="images/elixir-750ml.jpg" alt="Elixir bottle"></div></section><section class="section container"><h2>Why Choose Shivas Elixir?</h2><ul><li>FSSAI certified water & strict quality checks</li><li>Premium black & gold packaging</li><li>Custom private-label branding</li><li>Secure corrugated box packaging for transit</li></ul></section><footer class="footer container"><p>© 2025 Shivas Elixir — All Rights Reserved</p></footer><a class="whatsapp-float" href="https://l1nk.dev/v6hQ3" target="_blank">Chat</a></body></html>
+(function(){
+  const STORAGE_KEY = 'shivas_orders_v1';
+  function getOrders(){ return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+  function saveOrders(list){ localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+  window.addOrder = function(order){
+    const list = getOrders();
+    order.id = Date.now();
+    order.createdAt = new Date().toISOString();
+    list.unshift(order);
+    saveOrders(list);
+    return order.id;
+  };
+  window.getOrders = getOrders;
+  window.clearOrders = function(){ localStorage.removeItem(STORAGE_KEY); };
+  window.deleteOrder = function(id){
+    const list = getOrders().filter(o => o.id !== id);
+    saveOrders(list);
+  };
+  window.exportOrdersCSV = function(){
+    const list = getOrders();
+    if(!list.length) return null;
+    const keys = Object.keys(list[0]);
+    const csv = [
+      keys.join(','),
+      ...list.map(row => keys.map(k => `"${String(row[k]||'').replace(/"/g,'""')}"`).join(','))
+    ].join('\n');
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+    return URL.createObjectURL(blob);
+  };
+})();
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Products — Shivas Elixir</title><link rel="stylesheet" href="style.css"></head><body><header class="container"><div class="logo"><img src="images/shivas-elixir-logo.jpeg" alt="logo"></div><nav><a href="index.html">Home</a><a class="active" href="products.html">Products</a><a href="about.html">About</a><a href="clients.html">Clients</a><a href="contact.html">Contact</a></nav></header><section class="section container"><h1>Our Products</h1><div class="product-grid"><div class="product-card"><img src="images/elixir-200ml.jpg" alt="200ml"><h3>Elixir 200 mL</h3><p>Compact & stylish — ideal for events & cafes.</p><a class="btn" href="#order-section">Order</a></div><div class="product-card"><img src="images/elixir-750ml.jpg" alt="750ml"><h3>Elixir 750 mL</h3><p>Premium design for hospitality & gifting.</p><a class="btn" href="#order-section">Order</a></div><div class="product-card"><img src="images/customlabel.jpg" alt="custom"><h3>Custom Branding</h3><p>Private labels, event branding & bulk orders.</p><a class="btn" href="#order-section">Enquire</a></div></div></section><section id="order-section" class="section container"><h2>Place an Order</h2><form id="orderForm" style="max-width:720px;margin:12px auto;"><label>Name<input type="text" name="name" required></label><label>Phone<input type="tel" name="phone" required></label><label>Product<select name="product"><option>Elixir 200ml</option><option>Elixir 750ml</option><option>Custom Branding</option></select></label><label>Quantity<input type="number" name="quantity" min="1" value="1"></label><label>Note<textarea name="note"></textarea></label><div style="display:flex;gap:10px;margin-top:12px;"><button type="submit" class="btn">Save Order</button><button id="wa" type="button" class="btn">Send WhatsApp</button><button id="mail" type="button" class="btn">Send Email</button></div><p id="msg" style="display:none;color:var(--muted);margin-top:10px"></p></form></section><script src="order.js"></script><script>document.getElementById('orderForm').addEventListener('submit',function(e){e.preventDefault();const o=Object.fromEntries(new FormData(e.target).entries());addOrder(o);document.getElementById('msg').textContent='Order saved.';document.getElementById('msg').style.display='block';e.target.reset();});document.getElementById('wa').addEventListener('click',function(){const f=document.getElementById('orderForm');const o=Object.fromEntries(new FormData(f).entries());if(!o.name||!o.phone){alert('Enter name and phone');return;}window.open('https://l1nk.dev/v6hQ3','_blank');});document.getElementById('mail').addEventListener('click',function(){const f=document.getElementById('orderForm');const o=Object.fromEntries(new FormData(f).entries());if(!o.name||!o.phone){alert('Enter name and phone');return;}const subj=encodeURIComponent('New Order '+o.product);const body=encodeURIComponent(`Name:${o.name}\nPhone:${o.phone}\nProduct:${o.product}\nQty:${o.quantity}\nNote:${o.note}`);window.location.href='mailto:shivaselixir@gmail.com?subject='+subj+'&body='+body;});</script><footer class="footer container"><p>© 2025 Shivas Elixir</p></footer></body></html>
+User-agent: *
+Allow: /
+Sitemap: https://yourdomain.com/sitemap.xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+ <url><loc>https://yourdomain.com/</loc></url>
+ <url><loc>https://yourdomain.com/products.html</loc></url>
+ <url><loc>https://yourdomain.com/about.html</loc></url>
+ <url><loc>https://yourdomain.com/clients.html</loc></url>
+ <url><loc>https://yourdomain.com/contact.html</loc></url>
+ <url><loc>https://yourdomain.com/admin.html</loc></url>
+</urlset>
+
+:root{
+  --bg:#070707; --muted:#bdb6ad; --gold:#c9a34a; --accent:#f5e9c8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,var(--bg),#0a0a0a 60%);color:var(--muted);font-family:Inter,system-ui,Arial,Helvetica,sans-serif;line-height:1.6}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;position:sticky;top:0;z-index:50;background:transparent}
+.logo img{height:56px}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;padding:8px 10px;border-radius:8px}
+nav a.active, nav a:hover{color:#fff;background:linear-gradient(90deg, rgba(201,163,74,0.12), transparent);border:1px solid rgba(201,163,74,0.09)}
+.hero{display:flex;align-items:center;gap:30px;padding:60px 20px}
+.hero-text h1{font-size:40px;color:var(--accent);margin-bottom:10px}
+.hero-text p{color:var(--muted);margin-bottom:18px}
+.hero-img img{width:320px;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,0.6)}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;background:linear-gradient(90deg,var(--gold),#b78f3f);color:#07120a;font-weight:700;text-decoration:none}
+.section{padding:36px 20px}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.product-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:12px;text-align:center;border:1px solid rgba(255,255,255,0.02)}
+.product-card img{width:100%;height:220px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+.footer{padding:24px 20px;text-align:center;color:rgba(255,255,255,0.5);border-top:1px solid rgba(255,255,255,0.02);margin-top:30px}
+.whatsapp-float{position:fixed;right:18px;bottom:18px;background:linear-gradient(90deg,var(--gold),#b78f3f);color:#07120a;padding:10px 14px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 12px 30px rgba(201,163,74,0.15)}
+/* Animated bits */
+.hero-text h1{animation:slideUp .7s ease both}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.hero{flex-direction:column}.hero-img img{width:220px}}
